@@ -1,0 +1,176 @@
+.hide-mobile {
+    display: none;
+}
+
+body {
+    background-color: hsl(50, 50%, 97%);
+    margin: 50px;
+    font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.wrap {
+    margin: 2em;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+}
+
+/* Navigation (slide-in menu) */
+nav ul {
+    background-color: azure;
+    position: fixed;
+    z-index: 999;
+    top: 0;
+    right: 0;
+    height: 100vh;
+    width: 240px; /* visible slide-out width */
+    list-style-type: none;
+    margin: 0;
+    padding: 2em;
+    transform: translateX(100%);
+    transition: transform 0.3s ease-in-out;
+}
+
+/* Flattened nested rules */
+nav ul li {
+    margin: 1em 0;
+}
+
+nav ul li:nth-of-type(1) {
+    margin-top: 2em;
+}
+
+nav ul li a {
+    color: black;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.2em;
+}
+
+nav ul li a:hover {
+    text-decoration: underline;
+}
+
+/* open state for nav */
+nav ul.open {
+    transform: translateX(0);
+}
+
+/* Headings and paragraphs */
+.main-title, p {
+    text-align: center;
+}
+
+.main-title {
+    margin-top: 2em;
+    font-size: 2.5em;
+    font-weight: bold;
+}
+
+.main-title img {
+    vertical-align: middle;
+    display: inline;
+    margin: 0;
+}
+img {
+    /* default: let images be inline by default; specific images get explicit rules */
+    max-width: 100%;
+    height: auto;
+}
+
+/* Specific sizing for the Dogi image */
+.dogi {
+    width: 100px;        /* small, change as needed */
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 1.5em auto 0;
+}
+
+/* Ensure the cat container is the positioning context for the decorative circles */
+.cat.container,
+.cat.container .cat {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Make sure the cat image sits above the circles */
+.cat.container img {
+    position: relative;
+    z-index: 2;
+    max-width: 100%;
+    height: auto;
+}
+
+/* Frisky logo in the top-left corner */
+.logo {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    width: 120px;   /* adjust size as needed */
+    height: auto;
+    z-index: 1000;
+}
+
+button {
+    background-color: #F4C430;
+    border: none;
+    border-radius: 25px;
+    padding: 1em 2em;
+    font-size: 1em;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #e0b122;
+}
+
+/* Accessibility: visible focus for keyboard users */
+button:focus,
+nav ul li a:focus {
+    outline: 3px solid rgba(0, 0, 0, 0.25);
+    outline-offset: 2px;
+}
+
+.primary-cta {
+    background: #F4C430;
+    padding: 1em 1.2em;
+    display: inline-block;
+    box-sizing: border-box;
+    text-align: center;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.1rem;
+    color: black;
+    border-radius: 19px;
+}
+
+/* Decorative circles behind the cat illustration */
+.inner.circle,
+.outer.circle {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+}
+
+.inner.circle {
+    /* sized relative to the container so they scale with layout */
+    width: 60%;
+    height: 60%;
+    background: rgba(204, 62, 62, 0.6);
+    z-index: 0; /* behind the image (which is z-index:2) */
+}
+
+.outer.circle {
+    width: 110%;
+    height: 110%;
+    background: rgba(16, 159, 147, 0.06);
+    z-index: -1;
+}

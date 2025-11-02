@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" This page is about Teddy="width=device-width, initial-scale=1.0">
+    <title>Kitty food</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+    <div class="wrap">
+    <header>
+        <div class="header-left">
+            <a href="index.html" class="logo-link">
+                <img src="logo.svg" alt="Frisky logo" class="logo">
+            </a>
+        </div>
+        <div class="divider hide mobile"></div>
+        <a href="#" class="home hide-mobile">Home</a>
+
+        <nav>
+            <a href="#" class="menu-open hide-desktop">
+                <img src="menu.svg" alt="open menu"></img>
+            </a>
+            <ul>
+                <li>
+                    <a href="#" class="menu-close hide-desktop">
+                        <img src="cancel.svg" alt="close menu"></img>
+                    </a>
+                </li>
+                    <li><a href="#">Our food</a></li>
+                    <li><a href="#">Ingredients</a></li>
+                    <li><a href="#">Studies</a></li>
+                    <li><a href="#">FAQs</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <h1 class="main-title">Your cat will go <img src="bonkers.svg" alt="bonkers"></h1>
+        <p class="subhead">
+            ..for the world's best testing cat food, sourced with only the finest ingredients. Made with love from the heart of Mississippi.
+            <a href="#" class="primary-cta">Get Bonkers</a>
+        </p>
+    </main>
+    <div class="cat container">
+        <div class="cat">
+            <img src="Dogi.jpg" alt="cat illustration" class="dogi">
+            <div class="inner circle"></div>
+            <div class="outer circle"></div>
+        </div>
+    </div>
+    </div>
+
+    <script>
+        // Improved menu toggle: toggle the .open class so CSS transform handles animation.
+        const menuOpen = document.querySelector('.menu-open');
+        const menuClose = document.querySelector('.menu-close');
+        const navUl = document.querySelector('nav ul');
+
+        // Ensure nav has accessible defaults
+        if (navUl) {
+            navUl.setAttribute('aria-hidden', 'true');
+        }
+
+        if (menuOpen) {
+            menuOpen.setAttribute('aria-expanded', 'false');
+            menuOpen.addEventListener('click', function (e) {
+                e.preventDefault();
+                if (!navUl) return;
+                navUl.classList.add('open');
+                navUl.setAttribute('aria-hidden', 'false');
+                menuOpen.setAttribute('aria-expanded', 'true');
+            });
+        }
+
+        if (menuClose) {
+            menuClose.addEventListener('click', function (e) {
+                e.preventDefault();
+                if (!navUl) return;
+                navUl.classList.remove('open');
+                navUl.setAttribute('aria-hidden', 'true');
+                if (menuOpen) menuOpen.setAttribute('aria-expanded', 'false');
+            });
+        }
+
+        // Close with Escape key for accessibility
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && navUl && navUl.classList.contains('open')) {
+                navUl.classList.remove('open');
+                navUl.setAttribute('aria-hidden', 'true');
+                if (menuOpen) menuOpen.setAttribute('aria-expanded', 'false');
+            }
+        });
+    </script>
+    
+</body>
+</html>
